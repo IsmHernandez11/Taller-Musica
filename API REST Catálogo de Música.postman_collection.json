@@ -1,0 +1,368 @@
+{
+  "info": {
+    "_postman_id": "7b5d7d3a-029e-44cc-a560-04777acd5c3b",
+    "name": "API REST Catálogo de Música",
+    "description": "Colección para probar Álbumes y Canciones con Express, TypeScript, Prisma y PostgreSQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50590300",
+    "_collection_link": "https://go.postman.co/collection/50590300-7b5d7d3a-029e-44cc-a560-04777acd5c3b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Álbumes",
+      "item": [
+        {
+          "name": "Crear álbum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Random Access Memories\",\n  \"artista\": \"Daft Punk\",\n  \"anio\": 2013\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/albumes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "albumes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener álbumes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/albumes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "albumes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener álbum por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/albumes/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "albumes",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar álbum completo PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Discovery\",\n  \"artista\": \"Daft Punk\",\n  \"anio\": 2001\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/albumes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "albumes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar álbum parcial PATCH",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anio\": 2014\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/albumes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "albumes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar álbum",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/albumes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "albumes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Canciones",
+      "item": [
+        {
+          "name": "Crear canción 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Instant Crush\",\n  \"duracion\": 337,\n  \"albumId\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/canciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear canción 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Get Lucky\",\n  \"duracion\": 369,\n  \"albumId\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/canciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear canción 3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Lose Yourself to Dance\",\n  \"duracion\": 353,\n  \"albumId\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/canciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener canciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/canciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener canción por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/canciones/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar canción completa PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Instant Crush Editada\",\n  \"duracion\": 340,\n  \"albumId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/canciones/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar canción parcial PATCH",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion\": 350\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/canciones/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar canción",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/canciones/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "canciones",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

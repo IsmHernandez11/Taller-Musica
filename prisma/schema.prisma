@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Contacto{
+  id Int @id @default(autoincrement())
+  nombre String
+  celular String
+  ciudad String
+  createdAt DateTime @default(now())
+}
+
+// Taller 2 MATDIS
+// Dependencia: canciones no pueden existir sin album
+// (onDelete: Cascade): es para eliminar las canciones si se borra su album
+
+model Album {
+  id        Int       @id @default(autoincrement())
+  titulo    String
+  artista   String
+  anio      Int
+
+  // Un álbum tiene muchas canciones
+  canciones Cancion[]
+}
+
+model Cancion {
+  id       Int    @id @default(autoincrement())
+  titulo   String
+  duracion Int    // Duración en segundos, ejemplo: 240
+
+  // Clave foránea obligatoria
+  albumId  Int
+
+  // Relación con Album
+  // Si se elimina un álbum, también se eliminan sus canciones
+  album    Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+}
